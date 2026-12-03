@@ -1,0 +1,79 @@
+html,body,#app{margin:0;min-height:100%;}
+*{box-sizing:border-box}
+button,input,select{font:inherit}
+a{text-decoration:none}
+.placeholder-content{min-height:calc(100vh - 66px)}
+.placeholder-panel{min-height:420px;display:grid;place-items:center}
+.app-shell{min-height:100vh;display:flex;background:#f4f7fb;color:#182334;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+.sidebar{width:224px;flex:none;background:#101a2d;color:#c4cede;padding:20px 14px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{height:42px;display:flex;align-items:center;gap:10px;color:#fff;font-size:17px;padding:0 10px 18px;flex:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:#2864ff;display:grid;place-items:center;font-weight:700}
+.sidebar-nav{flex:1;display:flex;flex-direction:column}
+.nav-caption{padding:14px 11px 6px;color:#77859b;font-size:11px;letter-spacing:.5px}
+.nav-item{border:0;background:transparent;color:#aebbd0;text-align:left;padding:9px 11px;border-radius:6px;margin:2px 0;display:flex;gap:10px;align-items:center;font:inherit;transition:background .15s,color .15s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:#2864ff;color:#fff}
+.nav-icon{width:18px;text-align:center;flex:none}
+.sidebar-foot{margin-top:16px;border-top:1px solid #22304a;padding:14px 10px 0;color:#8290a6;font-size:12px;flex:none}
+.main-area{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:64px;background:#fff;border-bottom:1px solid #e7edf5;padding:0 28px;display:flex;align-items:center;justify-content:space-between;color:#7b8798;position:sticky;top:0;z-index:20}
+.topbar b{color:#182334}
+.topbar-title{display:flex;align-items:center;gap:4px;font-size:14px}
+.topbar-group{color:#8490a0}
+.topbar-user{display:flex;align-items:center;gap:10px}
+.user-chip{height:32px;width:32px;border-radius:50%;display:grid;place-items:center;background:#dce7ff;color:#2856ce;font-weight:700;font-size:13px}
+.user-name{color:#182334;font-weight:500;font-size:13px}
+.app-body{flex:1;min-width:0}
+.content{padding:24px 28px;max-width:1600px;margin:auto}
+.page-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
+.page-heading h1{font-size:24px;margin:0 0 4px;font-weight:650}
+.page-heading p{margin:0;color:#7b8798}
+.table-panel{background:#fff;border:1px solid #e7edf5;border-radius:6px;min-width:0}
+.module-panel{overflow:hidden}
+.toolbar{padding:16px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eef2f7}
+.toolbar .el-form{margin-bottom:0;display:flex;flex-wrap:wrap;gap:8px}
+.summary-row{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #eef2f7;background:#fbfcfe}
+.summary-row>div{padding:14px 18px;border-right:1px solid #eef2f7}
+.summary-row>div:last-child{border-right:0}
+.summary-row span{display:block;color:#8490a0;font-size:12px}
+.summary-row b{display:block;margin-top:4px;font-size:21px;color:#182334}
+.module-panel .el-table th.el-table__cell{background:#fbfcfe;color:#8290a4;font-weight:600}
+.module-panel .el-table .cell{white-space:nowrap}
+.pagination{display:flex;justify-content:flex-end;padding:14px 16px}
+.drawer-body{padding:4px 2px}
+.drawer-body .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+.drawer-body label{display:block;color:#98a3b3;font-size:12px;margin-bottom:5px}
+.drawer-body b{font-size:14px}
+.drawer-body h3{font-size:14px;margin:0 0 14px}
+
+/* 打印专用容器：屏幕下隐藏，打印时仅展示单据内容 */
+.wms-print-portal{display:none}
+
+@media(max-width:720px){
+  .sidebar{width:62px;padding:18px 7px}
+  .brand{padding-left:8px}
+  .brand b,.nav-caption,.nav-item .nav-label,.sidebar-foot{display:none}
+  .nav-item{justify-content:center}
+  .topbar{padding:0 14px}
+  .user-name{display:none}
+  .content{padding:18px 12px}
+  .page-heading{align-items:flex-start}
+  .page-heading h1{font-size:21px}
+  .toolbar{align-items:stretch;flex-direction:column}
+  .toolbar .el-form{display:block}
+  .toolbar .el-form>*{margin:0 6px 8px 0}
+  .toolbar .el-input,.toolbar .el-select{width:100%!important}
+  .summary-row>div{padding:12px}
+  .summary-row b{font-size:18px}
+}
+
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html,body{background:#fff!important;color:#000!important}
+  #app,.app-shell,.sidebar,.topbar,.el-overlay,.el-message,.el-notification{display:none!important}
+  .wms-print-portal{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+  .wms-print-portal .print-sheet{border:none!important;padding:0!important;box-shadow:none!important;font-size:12px!important}
+  .wms-print-portal .sheet-table{page-break-inside:auto}
+  .wms-print-portal .sheet-table tr{page-break-inside:avoid;page-break-after:auto}
+  .wms-print-portal .sheet-signatures{page-break-inside:avoid}
+}
