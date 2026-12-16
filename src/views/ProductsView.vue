@@ -126,8 +126,8 @@
           </el-form-item>
           <el-form-item label="效期管控">
             <el-select v-model="form.isExpiryControlled" style="width: 100%">
-              <el-option label="否" value="0" />
-              <el-option label="是 (FEFO)" value="1" />
+              <el-option label="否" :value="0" />
+              <el-option label="是 (FEFO)" :value="1" />
             </el-select>
           </el-form-item>
           <el-form-item label="保质期 (天)">
@@ -194,7 +194,7 @@ const form = reactive({
   unitPrice: 0,
   productSpec: '',
   productBrand: '',
-  isExpiryControlled: '0',
+  isExpiryControlled: 0,
   shelfLife: 0,
   status: '1',
 });
@@ -208,8 +208,8 @@ function isEnabled(status?: string): boolean {
   return status === '1' || status === 'ACTIVE';
 }
 
-function isExpiryOn(val?: string): boolean {
-  return val === '1' || val === 'Y' || val === 'true';
+function isExpiryOn(val?: number | string): boolean {
+  return val === 1 || val === '1';
 }
 
 async function loadOptions(): Promise<void> {
@@ -266,7 +266,7 @@ function openCreate(): void {
   form.unitPrice = 0;
   form.productSpec = '';
   form.productBrand = '';
-  form.isExpiryControlled = '0';
+  form.isExpiryControlled = 0;
   form.shelfLife = 0;
   form.status = '1';
   dialogVisible.value = true;
@@ -283,7 +283,7 @@ function openEdit(row: ProductItem): void {
   form.unitPrice = Number(row.unitPrice) || 0;
   form.productSpec = row.productSpec || '';
   form.productBrand = row.productBrand || '';
-  form.isExpiryControlled = isExpiryOn(row.isExpiryControlled) ? '1' : '0';
+  form.isExpiryControlled = isExpiryOn(row.isExpiryControlled) ? 1 : 0;
   form.shelfLife = Number(row.shelfLife) || 0;
   form.status = row.status || '1';
   dialogVisible.value = true;

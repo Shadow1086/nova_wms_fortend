@@ -1,7 +1,7 @@
 import { reactive } from 'vue';
 
 export interface AuthUser {
-  id?: number;
+  id: string;
   username: string;
   displayName: string;
   role: string;

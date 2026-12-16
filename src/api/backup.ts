@@ -8,9 +8,10 @@ export interface BackupFileItem {
 }
 
 export interface BackupRestoreResult {
-  fileName?: string;
-  executedStatements?: number;
-  message?: string;
+  fileName: string;
+  executedStatements: number;
+  restoredTables: number;
+  restoredAt: string;
 }
 
 export function listBackupsApi(): Promise<BackupFileItem[]> {

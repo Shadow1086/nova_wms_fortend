@@ -143,8 +143,10 @@ async function handleRestore(row: BackupFileItem): Promise<void> {
 
   restoringFile.value = row.fileName;
   try {
-    await restoreBackupApi(row.fileName);
-    ElMessage.success(`数据库已从 ${row.fileName} 恢复成功`);
+    const res = await restoreBackupApi(row.fileName);
+    ElMessage.success(
+      `数据库已从 ${res.fileName} 恢复成功（恢复 ${res.restoredTables} 张表，执行 ${res.executedStatements} 条语句）`,
+    );
   } catch {
     // 拦截器已提示
   } finally {

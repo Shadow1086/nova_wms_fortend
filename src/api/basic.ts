@@ -1,24 +1,5 @@
 import { httpDelete, httpGet, httpPost, httpPut, type PageData } from './request';
 
-export interface OptionItem {
-  id: number | string;
-  code?: string;
-  name?: string;
-  label?: string;
-  value?: number | string;
-  warehouseCode?: string;
-  warehouseName?: string;
-  categoryCode?: string;
-  categoryName?: string;
-  ownerCode?: string;
-  ownerName?: string;
-  productCode?: string;
-  productName?: string;
-  productSpec?: string;
-  unit?: string;
-  unitPrice?: number;
-}
-
 // ==================== 仓库管理 ====================
 export interface WarehouseItem {
   id: string;
@@ -118,7 +99,7 @@ export interface ProductItem {
   packagingSpec?: string;
   shelfLife?: number;
   maintenanceCycle?: number;
-  isExpiryControlled?: string;
+  isExpiryControlled?: number;
   status: string;
   width?: number;
   length?: number;
@@ -146,7 +127,7 @@ export interface ProductPayload {
   packagingSpec?: string;
   shelfLife?: number;
   maintenanceCycle?: number;
-  isExpiryControlled?: string;
+  isExpiryControlled?: number;
   status?: string;
 }
 

@@ -6,13 +6,13 @@ export interface LoginPayload {
   password: string;
 }
 
-interface RawLoginResponse {
+export interface LoginResponse {
+  id: string;
   token: string;
-  id?: number;
-  username?: string;
-  displayName?: string;
-  role?: string;
-  user?: AuthUser;
+  username: string;
+  displayName: string;
+  role: string;
+  expiresAt?: string;
 }
 
 export interface LoginResult {
@@ -23,7 +23,7 @@ export interface LoginResult {
 function normalizeUser(raw: Partial<AuthUser>, fallbackUsername = ''): AuthUser {
   const username = raw.username || fallbackUsername;
   return {
-    id: raw.id,
+    id: raw.id || '',
     username,
     displayName: raw.displayName || username || '操作员',
     role: raw.role || 'OPERATOR',
@@ -31,16 +31,10 @@ function normalizeUser(raw: Partial<AuthUser>, fallbackUsername = ''): AuthUser 
 }
 
 export async function loginApi(payload: LoginPayload): Promise<LoginResult> {
-  const res = await httpPost<RawLoginResponse>('/auth/login', payload);
-  const userSource = res.user ?? {
-    id: res.id,
-    username: res.username,
-    displayName: res.displayName,
-    role: res.role,
-  };
+  const res = await httpPost<LoginResponse>('/auth/login', payload);
   return {
     token: res.token,
-    user: normalizeUser(userSource, payload.username),
+    user: normalizeUser(res, payload.username),
   };
 }
 
